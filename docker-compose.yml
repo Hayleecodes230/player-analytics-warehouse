@@ -1,0 +1,39 @@
+services:
+  database:
+    image: postgres:16
+    container_name: player_analytics_db
+    environment:
+      POSTGRES_DB: player_analytics
+      POSTGRES_USER: analytics_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analytics_user -d player_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      DB_HOST: database
+      DB_NAME: player_analytics
+      DB_USER: analytics_user
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    container_name: player_analytics_app
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data:ro
+    command: ["python", "src/load_data.py"]
+  
+volumes:
+  postgres_data:
+    

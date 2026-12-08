@@ -1,0 +1,13 @@
+player_id,player_name,region,match_id,match_date,game_mode,result,kills,deaths,assists,duration_minutes
+1,ShadowFox,NA,1001,2026-11-01,Ranked,Win,18,4,9,32
+2,Nova,EU,1001,2026-11-01,Ranked,Loss,7,12,5,32
+3,Pixel,NA,1001,2026-11-01,Ranked,Win,11,6,14,32
+1,ShadowFox,NA,1002,2026-11-02,Ranked,Loss,9,10,7,28
+2,Nova,EU,1002,2026-11-02,Ranked,Win,15,5,11,28
+3,Pixel,NA,1002,2026-11-02,Ranked,Loss,6,9,8,28
+1,ShadowFox,NA,1003,2026-11-03,Casual,Win,20,3,6,25
+2,Nova,EU,1003,2026-11-03,Casual,Win,12,7,10,25
+4,Storm,NA,1003,2026-11-03,Casual,Loss,5,13,4,25
+1,ShadowFox,NA,1004,2026-11-04,Ranked,Win,14,5,12,30
+3,Pixel,NA,1004,2026-11-04,Ranked,Win,10,8,15,30
+4,Storm,NA,1004,2026-11-04,Ranked,Loss,8,11,6,30
