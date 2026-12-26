@@ -21,7 +21,6 @@ The goal of this project is to develop practical experience with data engineerin
 - [Dataset](#dataset)
 - [Future Improvements](#future-improvements)
 - [Skills Demonstrated](#skills-demonstrated)
-- [About](#about)
 
 ---
 
@@ -145,7 +144,7 @@ Stores individual player performance statistics for each match.
 - Player performance records reference both players and matches.
 - The `player_match_stats` table uses a composite primary key consisting of `player_id` and `match_id`.
 - Foreign keys maintain relationships between the tables.
-- Indexes are used to support database queries.
+- Primary keys are backed by PostgreSQL indexes to support efficient lookups.
 
 ---
 
@@ -272,6 +271,7 @@ Run the following command:
 
 ```bash
 docker compose up --build
+Wait for the ETL pipeline to finish successfully before proceeding.
 ```
 
 Docker Compose will:
@@ -287,7 +287,7 @@ Docker Compose will:
 Open a terminal and run:
 
 ```bash
-docker exec -it player_analytics_db psql -U analytics_user -d player_analytics
+docker compose exec database psql -U analytics_user -d player_analytics
 ```
 
 ### 5. Run the Analytical SQL Queries

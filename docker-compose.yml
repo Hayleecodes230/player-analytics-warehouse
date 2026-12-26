@@ -1,7 +1,7 @@
+
 services:
   database:
     image: postgres:16
-    container_name: player_analytics_db
     environment:
       POSTGRES_DB: player_analytics
       POSTGRES_USER: analytics_user
@@ -25,7 +25,6 @@ services:
       DB_NAME: player_analytics
       DB_USER: analytics_user
       DB_PASSWORD: ${POSTGRES_PASSWORD}
-    container_name: player_analytics_app
     depends_on:
       database:
         condition: service_healthy
@@ -33,7 +32,6 @@ services:
       - ./src:/app/src
       - ./data:/app/data:ro
     command: ["python", "src/load_data.py"]
-  
+
 volumes:
   postgres_data:
-    
