@@ -23,23 +23,25 @@ The goal of this project is to develop practical experience with data engineerin
 - [Skills Demonstrated](#skills-demonstrated)
 
 ---
+Project Overview
 
-## Project Overview
+The Player Analytics Data Warehouse is a data engineering project that processes, organizes, and stores gaming match statistics to support player performance analysis.
 
-The Player Analytics Data Warehouse is designed to process and organize gaming match statistics to make player performance analysis possible.
-
-The pipeline takes raw gaming data from a CSV file, processes it using Python, and stores the results in a PostgreSQL database.
+The project uses an ETL (Extract, Transform, Load) pipeline built with Python to extract raw gaming data from CSV files, clean and transform the data, and load it into a PostgreSQL relational database.
 
 The project currently supports:
 
-- Extracting gaming match data from CSV files.
-- Cleaning and transforming data using Python.
-- Loading structured data into PostgreSQL.
-- Organizing information into relational database tables.
-- Analyzing player performance using SQL queries.
-- Running the application and database using Docker Compose.
+Extracting raw gaming match data from CSV files.
 
----
+Cleaning and transforming data using Python.
+
+Loading structured data into PostgreSQL.
+
+Organizing player, match, and performance statistics into relational database tables.
+
+Analyzing player performance through SQL queries, including kills, win rates, and kill/death ratios.
+
+Containerizing the application and database environment using Docker Compose.
 
 ## Technologies Used
 
